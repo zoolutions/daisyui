@@ -37,7 +37,7 @@ module DaisyUI
 
     def close_button(*, **, &)
       form method: :dialog do
-        render DaisyUI::Button.new(*, **, &)
+        render(DaisyUI::Button.new(*, **), &)
       end
     end
 

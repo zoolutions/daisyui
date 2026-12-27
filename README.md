@@ -44,6 +44,7 @@ Finally, you'll need to set the `TAILWINDCSS_INSTALL_DIR` environment variable i
 ### Install Phlex
 
 Install Phlex by following the instructions in the [Phlex documentation](https://www.phlex.fun/#rails-introduction).
+DaisyUI works with Phlex 2 (2.4.4 or newer) and Phlex 3 (which needs Ruby 3.3).
 
 ### Install DaisyUI gem
 
@@ -428,8 +429,8 @@ class Picker < DaisyUI::Dropdown
     on :open, class: { menu: "shadow-lg" }
   end
 
-  def trigger(*mods, **options, &) = render DaisyUI::Button.new(*mods, **slot_options(:trigger, options), &)
-  def list(*mods, **options, &) = render DaisyUI::Menu.new(*mods, class: slot_classes(:menu, options), **options, &)
+  def trigger(*mods, **options, &) = render(DaisyUI::Button.new(*mods, **slot_options(:trigger, options)), &)
+  def list(*mods, **options, &) = render(DaisyUI::Menu.new(*mods, class: slot_classes(:menu, options), **options), &)
 end
 ```
 
@@ -494,7 +495,7 @@ captures no local variables and is defined inside a module, or made with
 `Ractor.shareable_lambda` on Ruby 4.0. A component that loads after boot (lazy
 loading in development) freezes its registries as it writes them, so any
 Ractor can read it; a Ractor that already built its merger picks up its groups
-after the next `configure`. Rendering components inside a Ractor waits on Phlex
+after the next `configure`. Rendering components inside a Ractor needs Phlex 3
 ([yippee-fun/phlex#1055](https://github.com/yippee-fun/phlex/pull/1055)).
 
 # Compatibility Notes

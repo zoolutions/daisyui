@@ -431,7 +431,7 @@ module DaisyUI
       if as.is_a?(Symbol)
         public_send(as, *, **, &)
       else
-        render as.new(*, **, &)
+        render(as.new(*, **), &)
       end
     end
   end

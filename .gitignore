@@ -22,3 +22,6 @@
 /docs/public/assets/
 /docs/public/vite*/
 /docs/bun.lockb
+
+# CI resolves the Phlex 3 bundle afresh on every run
+/gemfiles/*.lock

@@ -5,6 +5,8 @@
 # in an app.
 module VariantsFixtures
   OPEN = "[.dropdown:is(:focus-within,[open],:has(:popover-open))>&]"
+  # OPEN as Phlex writes it in an attribute (it escapes `>` since 2.4.2).
+  OPEN_HTML = "[.dropdown:is(:focus-within,[open],:has(:popover-open))&gt;&]"
   QUIET = "[--btn-bg:var(--color-base-100)] [--btn-border:color-mix(in_oklab,var(--color-base-content)_20%,transparent)]"
   FILL = "[--btn-bg:color-mix(in_oklab,var(--btn-color,var(--color-base-200)),var(--color-base-content)_8%)]"
   OUTLINE = "[--btn-bg:color-mix(in_oklab,var(--color-base-100),var(--color-base-content)_8%)]"
@@ -99,8 +101,8 @@ module VariantsFixtures
       on :open, class: { root: "z-10", menu: "shadow-lg" }
     end
 
-    def trigger(*modifiers, **options, &) = render DaisyUI::Button.new(*modifiers, **slot_options(:trigger, options), &)
+    def trigger(*modifiers, **options, &) = render(DaisyUI::Button.new(*modifiers, **slot_options(:trigger, options)), &)
 
-    def list(*modifiers, **options, &) = render DaisyUI::Menu.new(*modifiers, class: slot_classes(:menu, options), **options, &)
+    def list(*modifiers, **options, &) = render(DaisyUI::Menu.new(*modifiers, class: slot_classes(:menu, options), **options), &)
   end
 end

@@ -176,8 +176,8 @@ module Views
               different meaning: `DaisyUI::Button` has `shape` (circle, square), and a group
               of the same name makes your members alternatives of those. And a state
               selector with a child combinator, such as `[.dropdown[open]>&]`, puts `>` inside
-              the class attribute, so a spec that matches rendered HTML with a regexp breaks:
-              parse it with Nokogiri.
+              the class attribute, which Phlex writes as `&gt;`. A spec that looks for the class
+              in the rendered HTML as text misses it: parse the HTML with Nokogiri.
             MD
           end
         end
@@ -198,8 +198,8 @@ module Views
                   on :open, class: { menu: "shadow-lg" }
                 end
 
-                def trigger(*mods, **options, &) = render DaisyUI::Button.new(*mods, **slot_options(:trigger, options), &)
-                def list(*mods, **options, &) = render DaisyUI::Menu.new(*mods, class: slot_classes(:menu, options), **options, &)
+                def trigger(*mods, **options, &) = render(DaisyUI::Button.new(*mods, **slot_options(:trigger, options)), &)
+                def list(*mods, **options, &) = render(DaisyUI::Menu.new(*mods, class: slot_classes(:menu, options), **options), &)
               end
               ```
 

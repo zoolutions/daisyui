@@ -1,17 +1,28 @@
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-27
+
 ### Added
 
+- Phlex 3 is supported, beside Phlex 2. Phlex 3 needs Ruby 3.3; on Ruby 3.2
+  Bundler keeps Phlex 2. The HTML is the same on both. In your own components,
+  pass a block to `render`, not to `new`: Phlex 3 drops a block given to `new`
+  without an error, so write `render(DaisyUI::Button.new(:primary), &)` instead
+  of `render DaisyUI::Button.new(:primary, &)`.
 - Ruby 4.1 is supported: the specs run on it in CI and before a release.
 
 ### Changed
 
-- `Otp` raises `ArgumentError` for `digits:` outside 1..8 (or not an
-  Integer); daisyUI sizes `.otp` for one to eight boxes, so a ninth rendered
-  with the width of eight. Docs: the OTP page gains "In a form" and "Disabled"
-  examples, the docs site builds on daisyUI 5.7, and the docs CSS makes
-  `.otp > input` inherit its font-size, which `@tailwindcss/forms` had reset
-  to 1rem so typed digits drifted out of their boxes (#78).
+- The oldest supported Phlex is now 2.4.4 (was 2.0.0), the first 2.x with
+  `with_content`, which keeps a submenu item's content on both Phlex 2 and 3.
+  Phlex 2.4.2 and newer write `>` in an attribute value as `&gt;`, so a class
+  such as `[.open>&]:p-2` reads differently in the HTML source, not to the
+  browser.
+
+## [2.2.5] - 2026-11-18
+
+### Changed
+
 - A component's modifier map is built once per class and published
   configuration and shared by every instance, instead of merged anew on each
   lookup (five times for `Button.new(:primary, :sm, :outline)`). Rendering that
@@ -22,6 +33,19 @@
   private `modifier_map` and mutates `super`'s Hash must `dup` it first. The
   private instance method `configured_modifiers` is gone; overriding it no
   longer changes the map (#80).
+
+## [2.2.4] - 2026-11-09
+
+### Changed
+
+- `Otp` raises `ArgumentError` for `digits:` outside 1..8 (or not an
+  Integer); daisyUI sizes `.otp` for one to eight boxes, so a ninth rendered
+  with the width of eight. Docs: the OTP page gains "In a form" and "Disabled"
+  examples, the docs site builds on daisyUI 5.7, and the docs CSS makes
+  `.otp > input` inherit its font-size, which `@tailwindcss/forms` had reset
+  to 1rem so typed digits drifted out of their boxes (#78).
+
+## [2.2.3] - 2026-10-27
 
 ### Fixed
 

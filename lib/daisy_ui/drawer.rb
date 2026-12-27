@@ -32,7 +32,7 @@ module DaisyUI
     end
 
     def button(*, **, &)
-      render Button.new(*, as: :label, for: id, **, &)
+      render(Button.new(*, as: :label, for: id, **), &)
     end
 
     private

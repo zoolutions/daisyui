@@ -15,9 +15,9 @@ module DaisyUI
 
     def submenu(*modifiers, **, &)
       if modifiers.include?(:collapsible)
-        render CollapsibleSubMenu.new(*modifiers, **, &)
+        render(CollapsibleSubMenu.new(*modifiers, **), &)
       else
-        render SubMenu.new(*modifiers, **, &)
+        render(SubMenu.new(*modifiers, **), &)
       end
     end
 

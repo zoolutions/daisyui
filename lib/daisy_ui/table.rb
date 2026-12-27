@@ -12,8 +12,8 @@ module DaisyUI
       thead(...)
     end
 
-    def row(...)
-      render TableRow.new(...)
+    def row(*, **, &)
+      render(TableRow.new(*, **), &)
     end
 
     def body(...)

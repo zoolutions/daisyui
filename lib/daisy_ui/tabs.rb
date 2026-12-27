@@ -20,7 +20,7 @@ module DaisyUI
       # Otherwise all args are modifiers
       label = args.shift if args.first.is_a?(String)
 
-      render Tab.new(*args, label:, id:, **, &)
+      render(Tab.new(*args, label:, id:, **), &)
     end
 
     private

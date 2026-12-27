@@ -16,11 +16,13 @@ RSpec.describe DaisyUI, ".finalize!", :finalizes, :ractor do
 
   it "renders a component inside a non-main Ractor" do
     skip "needs Ruby 4.0+ (Ractor#value)" unless Ractor.method_defined?(:value)
-    pending "Phlex cannot render in a non-main Ractor yet (Phlex::ATTRIBUTE_CACHE): " \
-            "https://github.com/yippee-fun/phlex/pull/1055"
+    if Gem::Version.new(Phlex::VERSION) < Gem::Version.new("3.0")
+      pending "Phlex 2 cannot render in a non-main Ractor (Phlex::ATTRIBUTE_CACHE): " \
+              "https://github.com/yippee-fun/phlex/pull/1055"
+    end
 
     html = Ractor.new do
-      Thread.current.report_on_exception = false # the pending failure is expected, not news
+      Thread.current.report_on_exception = false # on Phlex 2 the pending failure is expected, not news
       DaisyUI::Button.new(:primary).call
     end.value
 

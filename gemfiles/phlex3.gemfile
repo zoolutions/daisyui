@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+# The bundle of CI's Phlex 3 jobs (.github/workflows/main.yml): the gem's own,
+# with Phlex 3 in place of the Phlex 2 the Gemfile tracks, since the gemspec
+# takes both. No lockfile is kept, so each run takes the newest 3.x.
+@phlex_3 = true
+eval_gemfile "../Gemfile"
+
+gem "phlex", "~> 3.0"

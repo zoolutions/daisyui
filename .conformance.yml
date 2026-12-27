@@ -16,5 +16,5 @@ main_only:
       a component's custom elements here in the class body, on the main Ractor
       (DaisyUI::Calendar's calendar_date and calendar_month), and Phlex never
       reads a component's copy (tag() reads only its own StandardElements and
-      VoidElements). Rendering in a non-main Ractor waits on Phlex anyway
+      VoidElements). Rendering in a non-main Ractor needs Phlex 3 anyway
       (yippee-fun/phlex#1055).
