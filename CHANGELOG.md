@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Added
+
+- Ruby 4.1 is supported: the specs run on it in CI and before a release.
+
 ### Changed
 
 - `Otp` raises `ArgumentError` for `digits:` outside 1..8 (or not an

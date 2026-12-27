@@ -16,7 +16,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.0
+          ruby-version: "4.0"
           bundler-cache: true
       - name: Run RuboCop
         run: bundle exec rubocop lib spec
@@ -40,6 +40,7 @@ jobs:
           - "3.3"
           - "3.4"
           - "4.0"
+          - "4.1"
 
     steps:
       - uses: actions/checkout@v7
@@ -64,7 +65,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.0
+          ruby-version: "4.0"
           bundler-cache: true
           working-directory: docs
 
@@ -98,7 +99,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.0
+          ruby-version: "4.0"
           bundler-cache: true
           working-directory: docs
 
