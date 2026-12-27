@@ -49,6 +49,39 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
+      - name: The bundle has Phlex 2
+        run: bundle exec ruby -rphlex -e 'puts Phlex::VERSION; abort "expected Phlex 2" unless Phlex::VERSION.start_with?("2.")'
+      - name: Run specs
+        run: bundle exec rspec
+
+  gem-test-phlex3:
+    runs-on: ubuntu-26.04
+    name: Gem Tests (Ruby ${{ matrix.ruby }}, Phlex 3)
+    # The gemspec takes Phlex 2 and 3; Gemfile.lock holds Phlex 2, which the
+    # jobs above test. The oldest and newest Ruby that Phlex 3 runs on. The
+    # bundle starts from the gem's lockfile, so only Phlex differs. Installed
+    # without bundler-cache, which would freeze that lockfile.
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby:
+          - "3.3"
+          - "4.1"
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/phlex3.gemfile
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - name: Install the Phlex 3 bundle
+        run: |
+          cp Gemfile.lock gemfiles/phlex3.gemfile.lock
+          bundle install --jobs 4
+      - name: The bundle has Phlex 3
+        run: bundle exec ruby -rphlex -e 'puts Phlex::VERSION; abort "expected Phlex 3" unless Phlex::VERSION.start_with?("3.")'
       - name: Run specs
         run: bundle exec rspec
 

@@ -32,8 +32,8 @@ bun run build:css              # Build Tailwind CSS
 ## Workflow
 
 - **Verify:** `bundle exec rubocop lib spec` · `bundle exec rspec` · `bundle exec conformance-kit check` · docs (`cd docs`): `bin/rubocop` · `bun run lint:js` · `bun run lint:css` · `bundle exec rspec`; after editing a Stimulus controller `bundle exec rake build:js`, after a component change `bundle exec rake tailwind:manifest`
-- **Specs:** fast loop `bundle exec rspec spec/lib/daisy_ui/<name>_spec.rb`; full suite gem `bundle exec rspec` + docs `cd docs && bundle exec rspec`; two worktrees at once: yes, but docs system specs bind Capybara port `3001 + TEST_ENV_NUMBER`, so give each worktree its own `TEST_ENV_NUMBER`
-- **CI:** required `Lint`, `Gem Tests (Ruby 3.2|3.3|3.4|4.0)`, `Docs Lint`, `Docs Tests`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; not required: `Gem Tests (Ruby 4.1)`; full suite on the PR (`main.yml`; `conformance.yml` also on merge_group); failure report none (Docs Tests uploads a `playwright-screenshots` artifact)
+- **Specs:** fast loop `bundle exec rspec spec/lib/daisy_ui/<name>_spec.rb`; full suite gem `bundle exec rspec` (Phlex 2, the lockfile's) and `BUNDLE_GEMFILE=gemfiles/phlex3.gemfile bundle exec rspec` (Phlex 3; `cp Gemfile.lock gemfiles/phlex3.gemfile.lock` and `bundle install` first) + docs `cd docs && bundle exec rspec`; two worktrees at once: yes, but docs system specs bind Capybara port `3001 + TEST_ENV_NUMBER`, so give each worktree its own `TEST_ENV_NUMBER`
+- **CI:** required `Lint`, `Gem Tests (Ruby 3.2|3.3|3.4|4.0)`, `Docs Lint`, `Docs Tests`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; not required: `Gem Tests (Ruby 4.1)`, `Gem Tests (Ruby 3.3|4.1, Phlex 3)`; full suite on the PR (`main.yml`; `conformance.yml` also on merge_group); failure report none (Docs Tests uploads a `playwright-screenshots` artifact)
 - **Review bot:** cubic
 - **Merge:** squash (ruleset `main`: squash only, linear history, no merge queue) — `gh pr merge <PR> --squash --delete-branch`
 - **PR contract:** `## Summary`, `## Test plan`; exactly one `type` + at least one `area` label (Labels below); before/after screenshots for markup or docs-page changes (Screenshots below)
@@ -91,7 +91,7 @@ register_modifiers(
 )
 ```
 
-**CRITICAL**: Every modifier carries six comment lines, one per `sm:`/`@sm:`/`md:`/`@md:`/`lg:`/`@lg:` (the container-query `@` variants included; the example above abbreviates). Tailwind scans them to generate responsive classes; a dropped line silently breaks the variant. Sub-components follow `def body(**options, &) = div(class: component_classes("card-body", options:), **options, &)`. One component per file. Verify class names with `mcp__daisyui__daisyUI-Snippets` before creating or changing a component.
+**CRITICAL**: Every modifier carries six comment lines, one per `sm:`/`@sm:`/`md:`/`@md:`/`lg:`/`@lg:` (the container-query `@` variants included; the example above abbreviates). Tailwind scans them to generate responsive classes; a dropped line silently breaks the variant. Sub-components follow `def body(**options, &) = div(class: component_classes("card-body", options:), **options, &)`. One component per file. Pass a block to `render`, never to `new`: `render(Button.new(*, **), &)`; Phlex 3 drops one given to `new` without an error (a component stored for later keeps it with `with_content(&block) if block`). Verify class names with `mcp__daisyui__daisyUI-Snippets` before creating or changing a component.
 
 ### Adding a New Component
 
