@@ -33,7 +33,7 @@ bun run build:css              # Build Tailwind CSS
 
 - **Verify:** `bundle exec rubocop lib spec` · `bundle exec rspec` · `bundle exec conformance-kit check` · docs (`cd docs`): `bin/rubocop` · `bun run lint:js` · `bun run lint:css` · `bundle exec rspec`; after editing a Stimulus controller `bundle exec rake build:js`, after a component change `bundle exec rake tailwind:manifest`
 - **Specs:** fast loop `bundle exec rspec spec/lib/daisy_ui/<name>_spec.rb`; full suite gem `bundle exec rspec` + docs `cd docs && bundle exec rspec`; two worktrees at once: yes, but docs system specs bind Capybara port `3001 + TEST_ENV_NUMBER`, so give each worktree its own `TEST_ENV_NUMBER`
-- **CI:** required `Lint`, `Gem Tests (Ruby 3.2|3.3|3.4|4.0)`, `Docs Lint`, `Docs Tests`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; full suite on the PR (`main.yml`; `conformance.yml` also on merge_group); failure report none (Docs Tests uploads a `playwright-screenshots` artifact)
+- **CI:** required `Lint`, `Gem Tests (Ruby 3.2|3.3|3.4|4.0)`, `Docs Lint`, `Docs Tests`, `cubic · AI code reviewer`, `conformance / Conformance settings`, `conformance / Conformance (Ruby 4.0)`; not required: `Gem Tests (Ruby 4.1)`; full suite on the PR (`main.yml`; `conformance.yml` also on merge_group); failure report none (Docs Tests uploads a `playwright-screenshots` artifact)
 - **Review bot:** cubic
 - **Merge:** squash (ruleset `main`: squash only, linear history, no merge queue) — `gh pr merge <PR> --squash --delete-branch`
 - **PR contract:** `## Summary`, `## Test plan`; exactly one `type` + at least one `area` label (Labels below); before/after screenshots for markup or docs-page changes (Screenshots below)
