@@ -72,7 +72,8 @@ module DaisyUI
 
         Also: do not name a group after an inherited one with a different meaning
         (`Button` already has `shape`); a state selector with a child combinator puts `>`
-        in the class attribute, so parse rendered HTML with Nokogiri, not a regexp.
+        in the class attribute, which Phlex writes as `&gt;`, so parse rendered HTML with
+        Nokogiri, not a regexp.
 
         ## Tailwind sources
 

@@ -50,7 +50,7 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: The bundle has Phlex 2
-        run: bundle exec ruby -rphlex -e 'puts Phlex::VERSION; abort "expected Phlex 2" unless Phlex::VERSION.start_with?("2.")'
+        run: bundle exec ruby -e 'require "phlex"; puts Phlex::VERSION; abort "expected Phlex 2" unless Phlex::VERSION.start_with?("2.")'
       - name: Run specs
         run: bundle exec rspec
 
@@ -81,7 +81,7 @@ jobs:
           cp Gemfile.lock gemfiles/phlex3.gemfile.lock
           bundle install --jobs 4
       - name: The bundle has Phlex 3
-        run: bundle exec ruby -rphlex -e 'puts Phlex::VERSION; abort "expected Phlex 3" unless Phlex::VERSION.start_with?("3.")'
+        run: bundle exec ruby -e 'require "phlex"; puts Phlex::VERSION; abort "expected Phlex 3" unless Phlex::VERSION.start_with?("3.")'
       - name: Run specs
         run: bundle exec rspec
 
