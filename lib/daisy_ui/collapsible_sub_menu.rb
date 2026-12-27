@@ -41,8 +41,10 @@ module DaisyUI
       @title = block
     end
 
-    def item(...)
-      @items << MenuItem.new(...)
+    def item(*, **, &block)
+      item = MenuItem.new(*, **)
+      item.with_content(&block) if block
+      @items << item
     end
 
     register_modifiers(COLOR_MODIFIERS)

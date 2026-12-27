@@ -46,11 +46,11 @@ module DaisyUI
 
     def button(*modifiers, **options, &)
       if popover?
-        render Button.new(*modifiers, as: :button, **popover_button_options(options), &)
+        render(Button.new(*modifiers, as: :button, **popover_button_options(options)), &)
       elsif tap_to_close?
-        render Button.new(*modifiers, as: :summary, **options, &)
+        render(Button.new(*modifiers, as: :summary, **options), &)
       else
-        render Button.new(*modifiers, as: :div, role: :button, tabindex: 0, **options, &)
+        render(Button.new(*modifiers, as: :div, role: :button, tabindex: 0, **options), &)
       end
     end
 
@@ -69,15 +69,15 @@ module DaisyUI
     def menu(*modifiers, **options, &)
       if popover?
         options[:role] ||= "menu"
-        return render Menu.new(*modifiers, **popover_menu_options(options), &)
+        return render(Menu.new(*modifiers, **popover_menu_options(options)), &)
       end
 
       menu_classes = component_classes("dropdown-content", options:)
 
       if tap_to_close?
-        render Menu.new(*modifiers, class: menu_classes, **options, &)
+        render(Menu.new(*modifiers, class: menu_classes, **options), &)
       else
-        render Menu.new(*modifiers, tabindex: 0, class: menu_classes, **options, &)
+        render(Menu.new(*modifiers, tabindex: 0, class: menu_classes, **options), &)
       end
     end
 

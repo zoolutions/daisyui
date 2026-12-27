@@ -12,18 +12,18 @@ module DaisyUI
       public_send(as, class: component_classes("menu-title", options:), **options, &)
     end
 
-    def item(...)
-      render MenuItem.new(...)
+    def item(*, **, &)
+      render(MenuItem.new(*, **), &)
     end
 
     def submenu(*modifiers, **, &)
       if modifiers.include?(:collapsible)
         li do
-          render CollapsibleSubMenu.new(*modifiers, **, &)
+          render(CollapsibleSubMenu.new(*modifiers, **), &)
         end
       else
         li do
-          render SubMenu.new(*modifiers, **, &)
+          render(SubMenu.new(*modifiers, **), &)
         end
       end
     end

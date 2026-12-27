@@ -17,7 +17,7 @@ RSpec.describe DaisyUI::Variants do
     it "carries the open-dropdown forms inside a dropdown, with no keyword to pass" do
       html = DaisyUI::Dropdown.new.call { |dropdown| dropdown.render(widget.new(:ghost)) }
 
-      expect(html).to include("#{VariantsFixtures::OPEN}:#{VariantsFixtures::CLEAR}", "hover:#{VariantsFixtures::CLEAR}")
+      expect(html).to include("#{VariantsFixtures::OPEN_HTML}:#{VariantsFixtures::CLEAR}", "hover:#{VariantsFixtures::CLEAR}")
     end
 
     it "gives Widget() the default size and Widget(:sm) the size it names, and nothing else differs" do
@@ -120,18 +120,18 @@ RSpec.describe DaisyUI::Variants do
     end
 
     it "gives the root its variant, compound and state classes" do
-      expect(html).to start_with(%(<div class="dropdown picker-wide #{VariantsFixtures::OPEN}:z-10">))
+      expect(html).to start_with(%(<div class="dropdown picker-wide #{VariantsFixtures::OPEN_HTML}:z-10">))
     end
 
     it "gives each part its base, variant, compound and state classes, then the caller's" do
       expect(html).to include(%(<button class="btn btn-ghost picker-trigger btn-block mine">Open</button>))
-      expect(html).to include(%(<ul class="menu mt-2 w-96 #{VariantsFixtures::OPEN}:shadow-lg p-2"></ul>))
+      expect(html).to include(%(<ul class="menu mt-2 w-96 #{VariantsFixtures::OPEN_HTML}:shadow-lg p-2"></ul>))
     end
 
     it "follows the variant the caller picks" do
       html = VariantsFixtures::Picker.new(:narrow).call(&:list)
 
-      expect(html).to include(%(<ul class="menu mt-2 w-48 #{VariantsFixtures::OPEN}:shadow-lg"></ul>))
+      expect(html).to include(%(<ul class="menu mt-2 w-48 #{VariantsFixtures::OPEN_HTML}:shadow-lg"></ul>))
     end
 
     it "raises for a slot the component does not declare" do

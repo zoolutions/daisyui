@@ -2,10 +2,20 @@
 
 ### Added
 
+- Phlex 3 is supported, beside Phlex 2. Phlex 3 needs Ruby 3.3; on Ruby 3.2
+  Bundler keeps Phlex 2. The HTML is the same on both. In your own components,
+  pass a block to `render`, not to `new`: Phlex 3 drops a block given to `new`
+  without an error, so write `render(DaisyUI::Button.new(:primary), &)` instead
+  of `render DaisyUI::Button.new(:primary, &)`.
 - Ruby 4.1 is supported: the specs run on it in CI and before a release.
 
 ### Changed
 
+- The oldest supported Phlex is now 2.4.4 (was 2.0.0), the first 2.x with
+  `with_content`, which keeps a submenu item's content on both Phlex 2 and 3.
+  Phlex 2.4.2 and newer write `>` in an attribute value as `&gt;`, so a class
+  such as `[.open>&]:p-2` reads differently in the HTML source, not to the
+  browser.
 - `Otp` raises `ArgumentError` for `digits:` outside 1..8 (or not an
   Integer); daisyUI sizes `.otp` for one to eight boxes, so a ninth rendered
   with the width of eight. Docs: the OTP page gains "In a form" and "Disabled"

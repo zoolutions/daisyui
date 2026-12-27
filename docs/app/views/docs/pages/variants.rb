@@ -198,8 +198,8 @@ module Views
                   on :open, class: { menu: "shadow-lg" }
                 end
 
-                def trigger(*mods, **options, &) = render DaisyUI::Button.new(*mods, **slot_options(:trigger, options), &)
-                def list(*mods, **options, &) = render DaisyUI::Menu.new(*mods, class: slot_classes(:menu, options), **options, &)
+                def trigger(*mods, **options, &) = render(DaisyUI::Button.new(*mods, **slot_options(:trigger, options)), &)
+                def list(*mods, **options, &) = render(DaisyUI::Menu.new(*mods, class: slot_classes(:menu, options), **options), &)
               end
               ```
 

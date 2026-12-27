@@ -259,7 +259,7 @@ describe DaisyUI::Tooltip do
     it "does not change classic tooltip markup" do
       component = Class.new(Phlex::HTML) do
         def view_template
-          render DaisyUI::Tooltip.new(:top, tip: "Classic") { button { "Hover" } }
+          render(DaisyUI::Tooltip.new(:top, tip: "Classic")) { button { "Hover" } }
         end
       end
 
@@ -267,6 +267,7 @@ describe DaisyUI::Tooltip do
 
       expect(output).to include('class="tooltip tooltip-top"')
       expect(output).to include('data-tip="Classic"')
+      expect(output).to include("<button>Hover</button>")
       expect(output).not_to include("popover")
       expect(output).not_to include("daisy-tooltip")
     end
